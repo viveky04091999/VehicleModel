@@ -10,8 +10,8 @@ class QUTE:
         self.twf = 1143
         self.twr = 1143
         self.wb = 1925
-        self.wr_front = 1.2
-        self.wr_rear = 3
+        self.wr_front = 1.72
+        self.wr_rear = 2.77
         self.tire_stiffness_front = 220
         self.tire_stiffness_rear = 220
         self.pinion = 5.91
@@ -51,18 +51,40 @@ class Golf:
         self.toe_in = 0 # to be checked
         self.twf = 980
         self.twr = 980
-        self.wb = 1650
-        self.wr_front = 1.18
-        self.wr_rear = 2.17
+        self.wb = 2320
+        self.wr_front = 2.16
+        self.wr_rear = 7.36
         self.tire_stiffness_front = 220
         self.tire_stiffness_rear = 220
         self.pinion = 5.91
         self.tirep = 30
         self.dila = -46
-        self.assumed_rack_stroke = 53
+        self.assumed_rack_stroke = 48
         self.linkage_effort = 1.7
         self.I_w = 0.32 # Moment of Inertia of the Parts that rotate about the Kingpin Axis
         self.I_ss = 0.03 # Moment of Inertia of the Steering Parts that rotate about the Steering Wheel Axis
+
+class Hilux:#for dual wishbone type of suspension
+    def __init__(self):
+        self.slr = 243
+        self.dlr = 257
+        self.initial_camber = 0
+        self.toe_in = 0
+        self.twf = 1100
+        self.twr = 1100
+        self.wb = 1930
+        self.wr_front = 1.2
+        self.wr_rear = 2
+        self.tire_stiffness_front = 220
+        self.tire_stiffness_rear = 220
+        self.pinion = 5.91
+        self.tirep = 30
+        self.dila = -45
+        self.assumed_rack_stroke = 54
+        self.linkage_effort = QUTE().linkage_effort*0.8
+        self.I_w = 0.34 # Moment of Inertia of the Parts that rotate about the Kingpin Axis
+        self.I_ss = 0.03 # Moment of Inertia of the Steering Parts that rotate about the Steering Wheel Axis
+        self.susp_Type = 'Dual Wishbone'
 
 class MRF13570R1269S:
     def __init__(self):
@@ -93,4 +115,30 @@ class CONTINENTAL12580R13:
             0, 0.011909253, 0.018484467, 0.023331694,
             0.023331694 + 250*(0.023331694-0.018484467)/50
         ])
+class GOLFTYRE:
+    def __init__(self):
+        self.tiredata = np.array([
+            0.6360278363058439, 1.6333724977717718, 0.9953095775553135, -0.5189463171986353, 0.7950441884797955, 2.5973042139640286, 0.4980920134507842, -0.46473220728015735
+        ])
+        self.CF_Loads = np.array([0, 125, 175, 200, 500])
+        self.CF_Stiffnessrad = np.array([
+            0, 21904.18, 34549.36, 41112.01,
+            41112.01 + 300*(41112.01-34549.36)/50
+        ])
+        self.pneumatictrail = np.array([
+            0, 0.015371, 0.04286, 0.040389,
+            0.040389 + 300*(0.040389-0.04286)/50
+        ])
 
+class MRF12080R1274F:
+    def __init__(self):
+        self.tiredata = np.array([
+            0.6364769367078643, 1.5194195632797933, 1.0780765847629654, 0.31592556389714727, 0.8011228677351776, 2.5619099403024594, 0.502469945160691, 0.42824394729882664
+        ])
+        self.CF_Loads = np.array([0, 125, 175, 200, 300, 375])
+        self.CF_Stiffnessrad = np.array([
+            0, 16230.75, 21583.32, 22435.88,27881.27, 29989.76
+        ])
+        self.pneumatictrail = np.array([
+            0, 0.018196, 0.02493, 0.025153, 0.030517, 0.031053
+        ])

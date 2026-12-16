@@ -4,24 +4,25 @@ from Instances.Quad.base import Golf, MRF13570R1269S
 currveh = Golf()
 currtire = MRF13570R1269S()
 instance = Vehicle(
-    np.array([983.185, 226.27, 1487.214]), #r_A -  Top of the Kingpin
-    np.array([845.5, 309.5, 1100.214]), # Tierod Outer Ball Joint
-    np.array([984.4, 20.6, 1103.56]), # Tierod Inner Ball Joint
-    np.array([898.75, 487.5, 972.02469]), # Wheel Center
-    np.array([898.75, 367.138, 911.35]), # Bottom of the Kingpin
-    r_La = np.array([798.75, 104.97, 940.96]), # Lower A-Arm Bush Front
-    r_Lb = np.array([998.75, 104.97, 940.96]), # Lower A-Arm Bush Rear
-    r_strut= np.array([911.3, 320.3444, 1055.75]), # Strut Top Mount
-    GVW = 369,
-    b = 581.59,
-    CG_height = 233.87,
+    np.array([1084.34053402, 303.38567667, 1385.66492746]), #r_A -  Top of the Kingpin
+    np.array([941.25000000, 415.00000000, 1008.24694683]), # Tierod Outer Ball Joint
+    np.array([954.83783380, 166.07352507, 1030.84182627]), # Tierod Inner Ball Joint
+    np.array([ 1000.00000000, 490.00000000, 937.20000000]), # Wheel Center
+    np.array([ 993.99814148, 416.22663517, 875.43178553]), # Bottom of the Kingpin
+    r_La = np.array([903.99814148, 123.22903310, 910.58547610]), # Lower A-Arm Bush Front
+    r_Lb = np.array([1083.99814148, 123.22903310, 910.58547610]), # Lower A-Arm Bush Rear
+    r_strut= np.array([1013.35526173, 363.2945, 972.4731]), # Strut bottom
+    GVW = 534.8,
+    b = 1108.52,
+    CG_height = 203.79, # Height of CG above wheel centre
     slr = currveh.slr,
     dlr = currveh.dlr,
     initial_camber = currveh.initial_camber,
     toe_in = currveh.toe_in,
     twf = currveh.twf,
     twr= currveh.twr,
-    wb = currveh.wb,
+    wb =  2320,
+    #wb = currveh.wb,
     wheel_rate_f = currveh.wr_front,
     wheel_rate_r = currveh.wr_rear,
     tire_stiffness_f = currveh.tire_stiffness_front,

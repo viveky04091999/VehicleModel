@@ -53,10 +53,14 @@ class Vehicle:
              I_w: float = 0.34,
              I_ss: float = 0.03,
              on_ground: bool = False,  # False = lifted (no ground feedback), True = on road (delta_z active)
-             tiredata: np.array =  np.array([0.5094636099593582, 0.1120749440478134, 17.8337673155644, 0.4054933824758519, 0.25184969239087557, 5.904032519832173, 0.5968391994177625, 0.309857379732586 ]),
+             #tiredata: np.array =  np.array([0.5094636099593582, 0.1120749440478134, 17.8337673155644, 0.4054933824758519, 0.25184969239087557, 5.904032519832173, 0.5968391994177625, 0.309857379732586 ]),
+             #CF_Loads: np.array = np.array([0, 150, 200, 250, 500]),
+             #CF_Stiffnessrad: np.array = np.array([0, 20234.57749,	23031.75745, 24629.16378, 24629.16378 + 250*(24629.16378-23031.75745)/50]),
+             #CF_pneumatictrail: np.array = np.array([0, 0.011909253,	0.018484467, 0.023331694, 0.023331694 + 250*(0.023331694-0.018484467)/50]),
+             tiredata: np.array =  np.array([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ]),
              CF_Loads: np.array = np.array([0, 150, 200, 250, 500]),
-             CF_Stiffnessrad: np.array = np.array([0, 20234.57749,	23031.75745, 24629.16378, 24629.16378 + 250*(24629.16378-23031.75745)/50]),
-             CF_pneumatictrail: np.array = np.array([0, 0.011909253,	0.018484467, 0.023331694, 0.023331694 + 250*(0.023331694-0.018484467)/50]),
+             CF_Stiffnessrad: np.array = np.array([0, 0,0, 0, 0]),
+             CF_pneumatictrail: np.array = np.array([0, 0,0, 0,  0]),
              susp_type: str = "Twin_Lead"  
              ): # Continental R13
 
@@ -343,8 +347,8 @@ class Vehicle:
                 la = values[0]
                 mu = values[1]
                 # No strut present
-                current_A = self.curr_A(self.curr_KPA_angle_for_svsa)
-                current_K = self.curr_K(self.curr_KPA_angle_for_svsa)
+                current_A = self.curr_A(self.curr_KPA_angle_for_fvsa)
+                current_K = self.curr_K(self.curr_KPA_angle_for_fvsa)
                 if(np.abs(reference.r_Ua[0] - reference.r_Ub[0])<1 and np.abs(reference.r_Ua[2] - reference.r_Ub[2])<1) :
                     a1 = current_A
                     a2 = (reference.r_Ua + reference.r_Ub) / 2
@@ -417,8 +421,8 @@ class Vehicle:
                     l1 = a1 + la * (a1 - a2)
                     l2 = b1 + mu * (b1 - b2)   
             else:
-                [la, mu] = fsolve(self.svsa_equations, [0.01, 0.01])
-                current_A = self.curr_A(self.curr_KPA_angle_for_svsa)
+                [la, mu] = fsolve(self.fvsa_equations, [0.01, 0.01])
+                current_A = self.curr_A(self.curr_KPA_angle_for_fvsa)
                 current_K = self.curr_K(curr_KPA_angle)
                 if(np.abs(reference.r_Ua[0] - reference.r_Ub[0])<1 and np.abs(reference.r_Ua[2] - reference.r_Ub[2])<1) :
                     a1 = current_A
@@ -494,8 +498,8 @@ class Vehicle:
             else:
                 la = values[0]
                 mu = values[1]
-                current_A = self.curr_A(self.curr_KPA_angle_for_fvsa)
-                current_K = self.curr_K(self.curr_KPA_angle_for_fvsa)
+                current_A = self.curr_A(self.curr_KPA_angle_for_svsa)
+                current_K = self.curr_K(self.curr_KPA_angle_for_svsa)
                 if reference.r_strut[0] == 0:
                     # No strut present
                     if(np.abs(reference.r_Ua[0] - reference.r_Ub[0])<1 and np.abs(reference.r_Ua[2] - reference.r_Ub[2])<1) :
